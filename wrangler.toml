@@ -1,0 +1,22 @@
+name = "b1d-marketplace-r2-image-worker"
+main = "src/index.ts"
+compatibility_date = "2025-06-11"
+
+# Create your bucket first: wrangler r2 bucket create <bucket-name>
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "b1d-system-files"
+
+[vars]
+# Public base URL for objects (R2.dev subdomain or custom domain). No trailing slash.
+R2_PUBLIC_URL = "https://pub-4ac7cb0396eb4186b1b550c7938f6e27.r2.dev"
+
+[[queues.producers]]
+queue = "b1d-item-image-queue"
+binding = "IMAGE_QUEUE"
+
+[[queues.consumers]]
+queue = "b1d-item-image-queue"
+max_batch_size = 20
+max_batch_timeout = 5
+
